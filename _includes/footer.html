@@ -12,9 +12,13 @@
       <li><a href="{{ '/privacy/' | relative_url }}">Privacy</a></li>
     </ul>
     <p class="site-footer__legal">
-      &copy; {{ site.time | date: '%Y' }} {{ site.business.name }}
-      {%- if site.business.place != "" %} · {{ site.business.place }}{% endif %}
-      {%- if site.business.ico != "" %} · IČO {{ site.business.ico }}{% endif %}
+      &copy; {{ site.time | date: '%Y' }}
+      {%- for entity in site.business %}
+      {%- unless forloop.first %} ·{% endunless %} {{ entity.name }}
+      {%- if entity.ico != "" %}, IČO {{ entity.ico }}{% endif %}
+      {%- if entity.place != "" %}, {{ entity.place }}{% endif %}
+      {%- if entity.register != "" %}, {{ entity.register }}{% endif %}
+      {%- endfor %}
     </p>
   </div>
 </footer>

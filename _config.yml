@@ -20,11 +20,19 @@ author:
   photo_width: 800
   photo_height: 1000
 
-# Business details for the footer (Czech Civil Code §435).
+# Business details for the footer and privacy notice (Czech Civil Code §435).
+# Keep IČO in quotes so leading zeros survive. `place` (registered seat or
+# place of business) and `register` (e.g. the commercial register entry) are
+# optional and shown only when filled in.
 business:
-  name: Petr Joachim
-  place: "" # TODO: place of business, e.g. "Brno"
-  ico: "" # TODO: IČO
+  - name: Petr Joachim
+    ico: "02713331"
+    place: "" # TODO: place of business
+    register: "" # TODO: e.g. "zapsán v živnostenském rejstříku"
+  - name: Joachim Solutions s.r.o.
+    ico: "19540671"
+    place: "" # TODO: registered seat
+    register: "" # TODO: e.g. "C 12345 vedená u Krajského soudu v Brně"
 
 # Booking tool. Every CTA links to /contact/; only that page uses this value.
 booking:

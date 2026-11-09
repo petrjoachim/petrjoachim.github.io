@@ -22,10 +22,21 @@ updated: 2026-11-03
 
 ## Who is responsible
 
-The data controller is **{{ site.business.name }}**
-{%- if site.business.place != "" %}, {{ site.business.place }}{% endif %}
-{%- if site.business.ico != "" %}, IČO {{ site.business.ico }}{% endif %}.
-For any privacy question or request, email {% include email.html %}.
+{% comment %}
+  TODO: confirm which entity is the controller for website visits and
+  bookings, and whether that changes once a client signs with the company.
+{% endcomment %}
+I provide my services either as a sole trader or through my company. The
+data controller is the one you deal with:
+
+{% for entity in site.business -%}
+- **{{ entity.name }}**
+  {%- if entity.ico != "" %}, IČO {{ entity.ico }}{% endif %}
+  {%- if entity.place != "" %}, {{ entity.place }}{% endif %}
+{% endfor %}
+If we haven't agreed on any cooperation yet, the controller is
+**{{ site.business[0].name }}**. For any privacy question or request,
+email {% include email.html %}.
 
 ## Visiting the website
 
